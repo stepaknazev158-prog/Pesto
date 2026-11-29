@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Шансон — ресторан с душевной атмосферой и авторской кухней.">
+  <title>Песто — ресторан</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    .food-card[hidden] {
+    display: none !important;
+}
+    .phone-link {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.phone-link:hover {
+    color: #ff982e;
+}
+    .about-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.contact-card {
+    background: #192438;
+    border: 1px solid #303d52;
+    border-radius: 18px;
+    padding: 30px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff982e;
+}
+
+.contact-card span {
+    font-size: 32px;
+}
+
+.contact-card h3 {
+    color: #ff982e;
+    margin: 15px 0;
+}
+
+.contact-card p {
+    color: #ddd;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .contact-info {
+        grid-template-columns: 1fr;
+    }
+}
+    .about-section {
+    background: #101827;
+    padding: 100px 20px;
+    color: white;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.about-label {
+    color: #ff982e;
+    letter-spacing: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.about-section h2 {
+    font-size: 42px;
+    margin: 25px 0;
+}
+
+.about-section h2 span {
+    color: #ff982e;
+}
+
+.about-section > .about-content > p {
+    color: #c5c9d0;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.about-info {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+
+.about-info h3 {
+    color: #ff982e;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.about-info p {
+    color: #c5c9d0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 600px) {
+    .about-section h2 {
+        font-size: 30px;
+    }
+
+    .about-info {
+        gap: 35px;
+    }
+}
+    html {
+    scroll-behavior: smooth;
+}
+    .menu-about {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.menu-about a {
+    display: inline-block;
+    padding: 14px 45px;
+    background: #ff982e;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.menu-about a:hover {
+    background: #e77b12;
+    transform: translateY(-3px);
+}
+    /* МЕНЮ РЕСТОРАНА ПЕСТО */
+
+.menu-section {
+    background: #071a3d;
+    color: white;
+    padding: 100px 7%;
+    min-height: 700px;
+}
+
+.menu-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.menu-label {
+    color: #ffad78;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.menu-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-style: italic;
+    margin: 12px 0;
+    color: white;
+}
+
+.menu-container > p {
+    color: #b7c8e8;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* ПОИСК */
+
+#menuSearch {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    padding: 14px 20px;
+    margin: 25px 0;
+    border-radius: 30px;
+    border: 1px solid #31558c;
+    background: #102d60;
+    color: white;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#menuSearch::placeholder {
+    color: #b7c8e8;
+}
+
+/* КАТЕГОРИИ */
+
+.menu-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 40px;
+}
+
+.menu-categories button {
+    padding: 11px 20px;
+    border-radius: 30px;
+    border: 1px solid #31558c;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-categories button:hover,
+.menu-categories button.active {
+    background: #ffad78;
+    color: #17213b;
+    border-color: #ffad78;
+}
+
+/* КАРТОЧКИ БЛЮД */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.food-card {
+    background: #102b5a;
+    border: 1px solid #24477e;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+    border-color: #ffad78;
+}
+
+.food-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 16px;
+}
+
+.food-info h3 {
+    color: white;
+    margin: 10px 0;
+}
+
+.food-info p {
+    color: #b7c8e8;
+    font-size: 13px;
+}
+
+.food-info strong {
+    display: block;
+    color: #ffad78;
+    font-size: 21px;
+    margin-top: 15px;
+}
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-section {
+        padding: 65px 5%;
+    }
+
+    .menu-container h2 {
+        font-size: 46px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    :root {
+      --text: #fffaf2;
+      --accent: #f5a044;
+      --accent-hover: #ffb45f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      background: #111;
+      color: var(--text);
+    }
+
+    .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 22px;
+    overflow: hidden;
+
+
+        background-image: url("file:///C:/Users/User/Downloads/photo-1579871494447-9811cf80d66c.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+
+      background:
+        linear-gradient(
+          180deg,
+          rgba(7, 8, 12, 0.38) 0%,
+          rgba(7, 8, 12, 0.12) 35%,
+          rgba(7, 8, 12, 0.40) 65%,
+          rgba(7, 8, 12, 0.72) 100%
+        ),
+        radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 0.02) 20%,
+          rgba(0, 0, 0, 0.38) 100%
+        );
+    }
+
+    .hero-content {
+      width: min(900px, 100%);
+      text-align: center;
+      transform: translateY(5vh);
+      animation: appear 1s ease both;
+    }
+
+    .restaurant-name {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(76px, 15vw, 170px);
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+      text-shadow: 0 8px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .description {
+      max-width: 520px;
+      margin: 22px auto 30px;
+      color: rgba(255, 250, 242, 0.92);
+      font-size: clamp(12px, 1.5vw, 15px);
+      font-weight: 500;
+      line-height: 1.8;
+      letter-spacing: 0.025em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .call-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 52px;
+      padding: 0 29px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #281707;
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.025em;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(245, 160, 68, 0.25);
+
+      transition:
+        transform 200ms ease,
+        background-color 200ms ease,
+        box-shadow 200ms ease;
+    }
+
+    .call-button:hover {
+      transform: translateY(-3px);
+      background: var(--accent-hover);
+      box-shadow: 0 12px 34px rgba(245, 160, 68, 0.38);
+    }
+
+    .call-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 5px;
+    }
+
+    .phone-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(5vh);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 100svh;
+        padding: 28px 20px;
+        background-position: 54% center;
+      }
+
+      .hero-content {
+        transform: translateY(3vh);
+      }
+
+      .restaurant-name {
+        font-size: clamp(68px, 19vw, 112px);
+        }
+
+      .description {
+        max-width: 340px;
+        margin: 18px auto 25px;
+        font-size: 12px;
+      }
+
+      .call-button {
+        min-height: 50px;
+        padding: 0 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .top-nav {
+    position: absolute;
+    top: 25px;
+    left: 5%;
+    width: 90%;
+    box-sizing: border-box;
+    padding: 18px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(20, 15, 12, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+
+    z-index: 10;
+}
+
+.nav-logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ffad00;
+}
+
+.nav-phone {
+    color: #211500;
+    background: #ffad00;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        display: none;
+    }
+
+    .top-nav {
+        padding: 15px 18px;
+    }
+}
+  </style>
+</head>
+
+<body>
+
+
+  <main>
+    <section class="hero">
+        <header class="top-nav">
+    <a href="#" class="nav-logo">Песто</a>
+
+    <nav class="nav-links">
+        <a href="#">Главная</a>
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+    </nav>
+
+    <a href="tel:+7 (903) 609-39-50" class="nav-phone">
+        Позвонить
+    </a>
+</header>
+
+      <div class="hero-content">
+
+        <h1 class="restaurant-name">
+          Песто
+        </h1>
+
+        <p class="description">
+          Ресторан с душевной атмосферой,
+          авторской кухней и вкусом,
+          к которому хочется возвращаться.
+        </p>
+
+        <a class="call-button" href="tel:+7 (903) 609-39-50">
+          <span class="phone-icon">☎</span>
+           Позвонить +7 (903) 609-39-50
+        </a>
+
+      </div>
+
+    </section>
+    <section class="menu-section" id="menu">
+    <div class="menu-container">
+
+        <span class="menu-label">НАША КУХНЯ</span>
+        <h2>Меню</h2>
+
+        <p>Выбирайте любимые блюда ресторана Песто!</p>
+
+        <input
+            type="text"
+            id="menuSearch"
+            placeholder="⌕ Найти блюдо..."
+        >
+
+        <div class="menu-categories">
+            <button class="active" data-category="all">Все</button>
+            <button data-category="rolls">Холодные роллы</button>
+            <button data-category="baked">Запечённые роллы</button>
+            <button data-category="tempura">Темпура</button>
+            <button data-category="sets">Сеты</button>
+            <button data-category="fastfood">Фастфуд</button>
+            <button data-category="salads">Салаты</button>
+            <button data-category="Poke">Поке</button>
+            <button data-category="Wok">Wok</button>
+            <button data-category="business lunch">Бизнес ланч</button>
+
+        </div>
+        <script>
+document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('[data-category]');
+    const cards = document.querySelectorAll('.food-card');
+
+    buttons.forEach(button => {
+        if (button.classList.contains('food-card')) return;
+
+        button.addEventListener('click', () => {
+            const category = button.dataset.category;
+
+            cards.forEach(card => {
+                card.hidden = category !== 'all' &&
+                              card.dataset.category !== category;
+            });
+        });
+    });
+});
+</script>
+        <div class="menu-grid">
+            
+
+    <div class="food-card" data-category="business lunch">
+        <img src="./lunch.jpg" alt="Бизнес ланч"> 
+        <div class="food-info">
+            <h3>Бизнес ланч</h3>
+            <p>с 11:00 до 15:00
+2 любых блюда 450 рублей.
+Горячее:
+Ролл филадельфия хот
+Wok с говядиной
+Wok с курицей
+
+Салат/роллы:
+Салат цезарь с курицей
+Ролл калифорния
+Ролл с курочкой и кунжутом</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+
+    <div class="food-card" data-category="salads">
+        <img src="C:\Users\User\Downloads\MMAt98OaTzrOFdJ6PpNDx_oP398nTEehA2V2WDvp1kPHNSyUaehr1uo4V9LQzQgUsdP0-bjlHNLBsQgE_kBqRgXCHF959g.jpg" alt="Пицца">
+        <div class="food-info">
+            <h3>Салат с кальмаром</h3>
+            <p>Кальмар, огурцы, кинза, соус</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+
+    <div class="food-card" data-category="salads">
+        <img src="C:\Users\User\Downloads\салат цезарь.jpg" alt="Салат цезарь с креветками">
+        <div class="food-info">
+            <h3>Салат цезарь с креветками</h3>
+            <p>Креветки, пармезан, чиабатта, салат айсберг, каперсы, соус
+</p>
+            <strong>480₽</strong>
+        </div>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\картофель по деревенски.jpg" alt="Картофель по - деревенски">
+        <div class="food-info">
+            <h3>Картофель по - деревенски</h3>
+            <p>Картофель по - деревенски 200гр.
+
+</p>
+            <strong>200 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\острые крылья.jpg" alt="Острые крылья 9 шт.">
+        <div class="food-info">
+            <h3>Острые крылья 9 шт.</h3>
+            <p>Острые крылья 9 шт.
+</p>
+            <strong>650 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\острые крылья.jpg" alt="Острые крылья 6 шт.">
+        <div class="food-info">
+            <h3>Острые крылья 6 шт.</h3>
+            <p>Острые крылья 6 шт.
+</p>
+            <strong>400 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="salads">
+        <img src="C:\Users\User\Downloads\салат цезарь.jpg" alt="Салат цезарь с курицей">
+        <div class="food-info">
+            <h3>Салат цезарь с курицей</h3>
+            <p>Куриная грудка, пармезан, чиабатта, салат айсберг, каперсы, соус
+</p>
+            <strong>390 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\сырные шар.jpg" alt="Сырные шарики">
+        <div class="food-info">
+            <h3>Сырные шарики</h3>
+            <p>Сырные шарики-8шт
+</p>
+            <strong>280 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\картоф.jpg" alt="Картофельные шарики">
+        <div class="food-info">
+            <h3>Картофельные шарики<h3>
+            <p>Картофельные шарики в кляре
+
+</p>
+            <strong>200 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="sets">
+        <img src="C:\Users\User\Downloads\l03-Hu23lW_5_ORxjmZnn1SrKXWuYm5z8I3FkpOVJxphdVMQXFMWg_qB-KpOFcB90GaAAS3kTKeOwlJQX4QndxwH (1).jpg" alt="Простой сет">
+        <div class="food-info">
+            <h3>Простой сет</h3>
+            <p>Нори рис творожный сыр курица
+Нори рис творожный сыр краб
+Нори рис творожный сыр лосось
+Нори рис творожный сыр угорь
+</p>
+            <strong>1570 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\ролл.jpg" alt="Ролл с креветкой и лососем">
+        <div class="food-info">
+            <h3>Ролл с креветкой и лососем</h3>
+            <p>Рис, нори, творожный сыр, сливочный сыр, креветка темпера, огурец, лосось, майонез, соус унаги
+</p>
+            <strong>630 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\ролл с угрем.jpg" alt="Ролл с угрем">
+        <div class="food-info">
+            <h3>Ролл с угрем</h3>
+            <p>Рис, нори, угорь, унаги, кунжут
+</p>
+            <strong>270 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\O_3JaDxMUlbGXdBlfrk2yZTCqiEM3x2Zsohr66khcy_0TOGNLPlKCQaEM1PUgUOGjWxiOWsP--kZVtsW3no5AJBL (1).jpg" alt="Ролл с лососем">
+        <div class="food-info">
+            <h3>Ролл с лососем</h3>
+            <p>Рис, нори, лосось, свит чили
+</p>
+            <strong>270 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\l-2B36BI2IH2pETs2YVBRbIk1hpsoV-fxQT5pNMhOeWC8A_k43HkMPmVCJ_Wy6YR_Vl2ubJRqLbufetwV4EyNLCa (1).jpg" alt="Ролл с тунцом">
+        <div class="food-info">
+            <h3>Ролл с тунцом</h3>
+            <p>Рис, нори , тунец, спайс соус
+</p>
+            <strong>270 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\Xjpdf1wOX015oGiHTeAgc3fZKuBfjNZAq1uQcpCqpr6NHhLd_osZfslY_hZ5IFwRKCz5ET09lO2CG_6i1NhERdVr (1).jpg" alt="Ролл с огурцом">
+        <div class="food-info">
+            <h3>Ролл с огурцом</h3>
+            <p>Рис, нори , огурец
+</p>
+            <strong>170 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\ZMDxGhhLXegVjAmtt6gtltF6LRtsIvLvR0GWBlWp2I0coBpalI1pFI5nUqEW2eqNK2D5kSQF-vGcvBO5MG_wXG_DndRDZw (1).jpg" alt="Ролл снежный краб и стружка бонито">
+        <div class="food-info">
+            <h3>Ролл снежный краб и стружка бонито</h3>
+            <p>Рис, нори , снежный краб, огурец, свит чили, майонез, икра тобико, бонито
+</p>
+            <strong>410 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\j0_9ChV5hP2kCPh4a60-MjinF20x4CdpmF9zlqI3T1wall0I0ZlDJ6N4-eYd17VmgLrR_PeF2Cnno1CizFoGqEptBQtBeg (1).jpg" alt="Ролл с бонито и курочкой гриль">
+        <div class="food-info">
+            <h3>Ролл с бонито и курочкой гриль</h3>
+            <p>Рис, нори, куриное бедро, сливочный сыр, огурец, зеленый лук, бонито
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\jVITSzdZxCW6DmGfoHB_VieV-dRCqIif6YnHwmeEtn-biIU9RhykKV0N-xBpmiBX--X6iPZ-m5j0Qjufau0jTJs3 (1).jpg" alt="Ролл угорь-огурец">
+        <div class="food-info">
+            <h3>Ролл угорь-огурец</h3>
+            <p>Рис, нори, угорь, огурец, майонез, сыр творожный, унаги соус, кунжут
+</p>
+            <strong>550 ₽</strong>
+        </div>
+    </div>
+
+
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\ai7HnYUuAathZpxRq0s40GGUmZROXHEDQEhbA4iCq-Hgmk5dOnT81XGVt45oLXbsxuSI3pyXdE7OD7Stz0AUexzG (1).jpg" alt="Ролл с чукой">
+        <div class="food-info">
+            <h3>Ролл с чукой</h3>
+            <p>Рис, нори, творожный сыр, авокадо, лосось хот, чука, тобико, соус ореховый
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\FhbRDyCd_SAbSnou2HHh7yvY3jBC6oZ2OJsIGOrW8wWpTiTDeQmTTVWl8wlvo6bK3OEID3Yv5K-vaN1odjwHYJnS (2).jpg" alt="Ролл филадельфия гриль">
+        <div class="food-info">
+            <h3>Ролл филадельфия гриль</h3>
+            <p>Рис, нори, лосось обожженный, творожный сыр, унаги соус
+</p>
+            <strong>600 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\tXwFsP35jRWCnsgXh1Z4EfZ6t7BvtmIsvLEzm2YaaMrKNWumJLfjCL7Iu9ea7COPsEH3dyQDu2Y-K8ehq0bKlWxj (1).jpg" alt="Ролл антифиладельфия с угрем">
+        <div class="food-info">
+            <h3>Ролл антифиладельфия с угрем</h3>
+            <p>Рис, нори, угорь, творожный сыр, огурец, унаги соус, кунжут
+
+</p>
+            <strong>630 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\8_-qzYiB1ftLlX38yFcY65b4MqAMWwksBAnD3P2ETiABAA1QmZ5gXdOMJYRGMEZqo5TutSDGrV5GXVIja_OB6M3A (1).jpg" alt="Ролл с курочкой и кунжутом">
+        <div class="food-info">
+            <h3>Ролл с курочкой и кунжутом</h3>
+            <p>Рис, нори, творожный сыр, куриное бедро, огурец, майонез, свит чили, кунжут
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\TgOD-RME2TFpIy93xSt0dAF0QGoWv8UVwPz9AUt28CoziPbsE6NI2as5KOuG7vS5SlA_nKEwOz9Gt-rcXVpUfZqX (1).jpg" alt="Ролл креветка-манго">
+        <div class="food-info">
+            <h3>Ролл креветка-манго</h3>
+            <p>Рис, нори, творожный сыр, креветка темпера, манго, тобико
+</p>
+            <strong>560 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\2-Cw3Uh07yXgoy02McU-iP3kV6qvuAxan_Xo03m-g2J2ervOzkPoXqkOUAplfu5qsqHpUHV8UlCHvWEcVkPeAVC5 (1).jpg" alt="Ролл с жаренным лучком и крабом">
+        <div class="food-info">
+            <h3>Ролл с жаренным лучком и крабом</h3>
+            <p>Рис, нори, творожный сыр, снежный краб, огурец, сливочный сыр, майонез, тобико, лук фри, кунжут
+</p>
+            <strong>410 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\SFIZE6AXv5LigtBs2pPTCrOhtljjg9fUE4l_GadltkJc63EHIJAVtepYL6oVOfcWOLW3j06DzKYQka-3IuYv3omy (1).jpg" alt="Ролл с тунцом / спайси соус">
+        <div class="food-info">
+            <h3>Ролл с тунцом / спайси соус</h3>
+            <p>Рис, нори, творожный сыр, огурец, тунец, спайс соус
+</p>
+            <strong>500 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\k2e-XpT1uCkIttFUYLvdK4c_TKpBMdw_O2KS6fMSHm8Z-ilHX1W6-qmPlC0EMMHE8fZ-A02b932BnG6GwGwon9e4 (1).jpg" alt="Ролл с овощами по тайски">
+        <div class="food-info">
+            <h3>Ролл с овощами по тайски</h3>
+            <p>Рис, нори, цукини, морковь, перец болгарский, стручковая фасоль, соус терияки
+</p>
+            <strong>350 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\IVvRgnhCd3h7FsO2mnfsa0GnQHQlxZoNebvq3b9qj1Tx8heqUC5MoBLWiph6bwhXaPbyT5LEqxW6gQi_V1P3_Tly (1).jpg" alt="Ролл калифорния">
+        <div class="food-info">
+            <h3>Ролл калифорния</h3>
+            <p>Рис, нори, снежный краб, майонез, огурец, тобико
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\r6lj6Oe39NNlwQT2tHXjs3E24K-hnevNE4BCPq6SlzEMI6bj4yjSmGGlJwnmzvZh-J8mLhWaatPoP-z6KKre_e00 (1).jpg" alt="Ролл с лососем и снежным крабом">
+        <div class="food-info">
+            <h3>Ролл с лососем и снежным крабом</h3>
+            <p>Рис, нори, творожный сыр, огурец, лосось, снежный краб, майонез, тобико
+</p>
+            <strong>510 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="sets">
+        <img src="C:\Users\User\Downloads\Jyn_T5mJD7pse-JW964zJXQxkw7SoaBkj-Cz8P4BtxUbjuYbHa13R1JlZMjmL0hwc-hXi7LUmNGKVOd-kBwTxhXk (1).jpg" alt="Горячий сет">
+        <div class="food-info">
+            <h3>Горячий сет</h3>
+            <p>Филадельфия хот, ролл с креветкой темпера, горячий ролл с тунцом, замеченный ролл с угрем
+</p>
+            <strong>1 950 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="sets">
+        <img src="C:\Users\User\Downloads\msNGiqRbhfaSEtdw2RhtrYyhUJy2JyfWCsdh6eGIxULk5zGMcCuQXtBHaJMlG06d1OOh2aisaofFAL74YOQYmtN369xDhw (1).jpg" alt="Холодный сет">
+        <div class="food-info">
+            <h3>Холодный сет</h3>
+            <p>Филадельфия огурец-авокадо, калифорния, ролл с курочкой и кунжутом, ролл снежный краб и стружка бонито
+</p>
+            <strong>1 720 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="sets">
+        <img src="C:\Users\User\Downloads\B6XIilGfqfh0HF3FaHoZuY4mz044BtR0QjaCYr4d8zV61y8K5wioLwwJpr343hfM7tcZ5u9F5SQjTkpSy9910Vz8 (1).jpg" alt="Сет комбо">
+        <div class="food-info">
+            <h3>Сет комбо</h3>
+            <p>Ролл с бонито и курочкой гриль, ролл с жаренным лучком и крабом, Филадельфия хот, горячий угорь спайс
+</p>
+            <strong>1790 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="tempura">
+        <img src="C:\Users\User\Downloads\HiYjAh9gDfBXNRpeLQspkjzkLNyzy-19tTlwHZZPRwLc5oW7emiUe1h4nT8rXeUa9uBxepFOTWsa1iSg407tYEBW (1).jpg" alt="Горячий ролл с тунцом">
+        <div class="food-info">
+            <h3>Горячий ролл с тунцом</h3>
+            <p>Рис, нори, творожный сыр, тунец, авокадо, масаго, кляр, сухари панко, ореховый соус, свит чили
+</p>
+            <strong>500 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="tempura">
+        <img src="C:\Users\User\Downloads\_7Lk0N40hjmzZ26ILimSIwWIqvLOVQ6a2pu8iMJvupvDBgY0nkXYnTxGAUL2jrHFt1dOb89Hro6Sn1PccuL21C11 (1).jpg" alt="Филадельфия хот">
+        <div class="food-info">
+            <h3>Филадельфия хот</h3>
+            <p>Рис, нори, творожный сыр, авокадо, лосось , кляр, сухари панко, терияки
+</p>
+            <strong>520 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="tempura">
+        <img src="C:\Users\User\Downloads\nwNFLd9LmvFRq-uTgdLWt9WLdRTgvKmcyv3EO1LrNSA9RQ01K8m8-IMhJ1bYc1K4PIbK4Ek78LTa42cNejNYYv7d (1).jpg" alt="Горячий угорь спайс">
+        <div class="food-info">
+            <h3>Горячий угорь спайс</h3>
+            <p>Рис , нори, угорь, творожный сыр , авокадо, кляр, сухари панко, унаги соус, спайс соус
+</p>
+            <strong>560 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="baked">
+        <img src="C:\Users\User\Downloads\nG6hsmT14Eb9D2lkcDJUYQQ87-ikBlNN86oqpgq_nLH5q6VA0_j84Heqmm_vak9sOOVBJy7a3H_Y4bIEE-G14V1W (1).jpg" alt="Запеченный ролл с угрем">
+        <div class="food-info">
+            <h3>Запеченный ролл с угрем</h3>
+            <p>Рис, нори, угорь, творожный сыр, кляр, сухари панко, унаги, соус для запекания
+</p>
+            <strong>550 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="baked">
+        <img src="C:\Users\User\Downloads\wlihAL5y_BQMWrFEGpepb7tcZjUqvt9BJHbQ9G905TFGWZH9fuOVzzqJEKw6VsDMPZaKIJOY-IX34wyvyIUjGvEG (1).jpg" alt="Ролл с острым лососем">
+        <div class="food-info">
+            <h3>Ролл с острым лососем</h3>
+            <p>Рис, нори, лосось, творожный сыр, огурец, спайс соус, соус для запекания
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="baked">
+        <img src="C:\Users\User\Downloads\7ZtCwQD2-MVab-1jE-_BsBmOZPIK3JYG2ZVJqfhdS8ZYesiICCvG7_GgIQgsdhOOUYw9zVS2e2ozeixYqxtzLTEsIpWJlA (1).jpg" alt="Ролл с креветкой темпура">
+        <div class="food-info">
+            <h3>Ролл с креветкой темпура</h3>
+            <p>Рис, нори, креветка темпура, авокадо, творожный сыр, соус для запекания
+</p>
+            <strong>540 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Poke">
+        <img src="C:\Users\User\Downloads\qfjvwWuOnS2SR2U5xTkMJDp5IjeoufnHlGqbTcBoWrLQhEuE_NuxiBeBd_LcnhIPm0DtMS44dQD1czbCN27H2zEH (1).jpg" alt="Поке с курицей">
+        <div class="food-info">
+            <h3>Поке с курицей</h3>
+            <p>Рис, соус для поке, консервированный ананас, фета, курочка гриль, шпинат, помидорки чери, бобы эдамаме, чука, авокадо, кунжут, нори, соус свит чили
+</p>
+            <strong>550 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Poke">
+        <img src="C:\Users\User\Downloads\BVYkZqXo6uwN7ZxwZI6okkGtQU4pTJlm60dgn07EO0bnX-kHhwSkCBGN5oDBiWrl-zdtbHrq9nrbGFhzo-qB-knk (1).jpg" alt="Поке с тунцом">
+        <div class="food-info">
+            <h3>Поке с тунцом</h3>
+            <p>Рис, соус для поке, авокадо, тунец, творожные шарики, бобы эдамаме, имбирь, огурец, помидорки чери, соус спайс, микрозелень, кунжут
+</p>
+            <strong>570 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Poke">
+        <img src="C:\Users\User\Downloads\tcY3VTsrcVFK6MpqUdOSZgWeCNV3rnbrtqH8BCgzONiEuktOPXVxy7pjeQIwJbBY7m8hksiMqo215BMxPJ8KFNkf (1).jpg" alt="Поке с лососем татака">
+        <div class="food-info">
+            <h3>Поке с лососем татака</h3>
+            <p>Рис, соус для поке, лосось, авокадо, шарик творожный, лук маринованный , имбирь, бобы эдамаме, соус чесночный крем-чиз, кунжут, нори
+</p>
+            <strong>600 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Poke">
+        <img src="C:\Users\User\Downloads\4WxV4En8HAYJ8yM8bcUQ5GD-lmvssKmk9i4dgsXdrArp4dXYGtXreMfVRi7hE9w_D6LYS1wmLW-_DcC8ruWYBkJM (1).jpg" alt="Поке с креветкой">
+        <div class="food-info">
+            <h3>Поке с креветкой</h3>
+            <p>Рис, соус для поке, креветка темпура , авокадо, манго, огурец, творожные шарики, чука, кешью, бобы эдамамэ, имбирь, нори, ореховый соус
+</p>
+            <strong>600 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Poke">
+        <img src="C:\Users\User\Downloads\qhdK0BMRBnnXk8d1J9X1CRiQ3OiCtY5Pdr8ujasD01f_0g4IYs-Tl7YiKspPir6hB-jzh1ljoqnCw5hp4ydtn22Y (1).jpg" alt="Чесночный рис с угрем">
+        <div class="food-info">
+            <h3>Чесночный рис с угрем</h3>
+            <p>Рис, лук красный, морковь, чеснок, перец болгарский, цукини, угорь, соус соевый, кунжут, унаги
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Wok">
+        <img src="C:\Users\User\Downloads\fc8w9TKHSuzrX-VDjXrdl0sVD03Qfa24fJCUPk6CrV_oCR6HmxKhIaIA_qjVsmAGbgTibwO7gy2hqZTz4TfgmqvneM4i6w (1).jpg" alt="Wok с куриным бедром и овощами/ с говядиной">
+        <div class="food-info">
+            <h3>Wok с куриным бедром и овощами/ с говядиной</h3>
+            <p>С куриным бедром и овощами: лапша удон или соба, лук красный, цукини, фасоль стручковая, перец болгарский, чеснок, пекинская капуста, морковь, грибы, курица, кунжут, лук фри, соус.
+С говядиной: лапша удон или соба, лук красный , цукини, перец болгарский, пекинская капуста , морковь, грибы, говядина, соус, кунжут
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="Wok">
+        <img src="C:\Users\User\Downloads\pvaBYcw-QNrs5t-jYyC2Rg4ggEsK_mZ3kLmLYEzGcIxJ-gxI0RbeMwYRdxL_8c3bF2CzvlxrRQWlfo7fhz6G68VF3eQoqg (1).jpg" alt="Wok с креветкой / с сливочным лососем и овощами">
+        <div class="food-info">
+            <h3>Wok с креветкой / с сливочным лососем и овощами</h3>
+            <p>С креветкой : лапша удон или соба, лук красный, цукини, перец болгарский, чеснок, пекинская капуста, морковь, грибы, креветка, свит чили, кунжут , нори, соус .
+С сливочным лососем и овощами: лапша удон или соба, лосось, морковь, пекинская капуста, цукини, фасоль стручковая, перец болгарский, лук красный, сливки, соус, кунжут, лук фри, нори
+</p>
+            <strong>550 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\zBnOUUw62Hbi0IYHB9EUBaPdo8LyHs_ytNyShgh_Bun1l-8mEmSrBEPo09VoPzU-a5GZIF7GB7zlqCmWeBwykUzOktGEzw (1).jpg" alt="Сырные палочки">
+        <div class="food-info">
+            <h3>Сырные палочки</h3>
+            <p>Сырные палочки моцареллы в кляре, 6 шт
+</p>
+            <strong>300 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\AVHmwY97g4mk_9Bm4IRWxcFvR3xAb8q90UJO3tRVe3IK--jQcgdNpeDHIyeuo4xE36Yf0CgvKaqesucbQu9s7exN (1).jpg" alt="Креветки">
+        <div class="food-info">
+            <h3>Креветки</h3>
+            <p>Креветки в панировке, 6 шт
+</p>
+            <strong>450 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\5dRMBkxetH3SQy7e3hMyU8fQaQUnx7KuUuSzLAZPwE9BnLEahJsnaAHzgl-EehFsbvXpSsHMJTGneCA9GqBWdlINGkaOEQ (1).jpg" alt="Луковые кольца">
+        <div class="food-info">
+            <h3>Луковые кольца</h3>
+            <p>Луковые кольца в панировке, 12шт
+</p>
+            <strong>230 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="fastfood">
+        <img src="C:\Users\User\Downloads\RrVhTN8rh4W8L9aZgzTQRhLQdNTt3h7grAUkEWkaAhSYxHEBlRenAhmc3ikt4OIFhFNIAdx_jgI4tDNhu5r7nFyRSDsRxw (1).jpg" alt="Ассорти снеков">
+        <div class="food-info">
+            <h3>Ассорти снеков</h3>
+            <p>4 креветки, 4 сырных палочки, 10 луковых колец 
+</p>
+            <strong>700 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\61TFAs7UDAASPm4ONGYfPUXyekHvS_O7p0ef3igtYNq21gCIETuBJ0rDl2BbvAygiulyjW98GarHjRGXJx_XM84By6Qkfw (1).jpg" alt="Ролл Филадельфия огурец-авокадо">
+        <div class="food-info">
+            <h3>Ролл Филадельфия огурец-авокадо</h3>
+            <p>Рис, нори, лосось, огурец, авокадо, творожный сыр
+</p>
+            <strong>590 ₽</strong>
+        </div>
+    </div>
+    <div class="food-card" data-category="rolls">
+        <img src="C:\Users\User\Downloads\c9oitBfEjSDZ2DU-nDnuoVXMA-ZdLtjfzEU2ec82TjLFvQyqI1CedZDqxUbCIbSR9lM28XNVKklJgqo-uSjQNlhk (1).jpg" alt="Черный ролл">
+        <div class="food-info">
+            <h3>Черный ролл</h3>
+            <p>Рис, нори, креветка температура, творожный сыр, огурец, испано, чернила каракатицы
+</p>
+            <strong>590  ₽</strong>
+        </div>
+    </div>
+
+    
+
+
+
+        <div class="menu-grid">
+        </div>
+
+    </div>
+</section>
+  </main>
+<section id="about" class="about-section">
+    <div class="about-content">
+
+    <h2>Наши контакты</h2>
+
+    <div class="contact-info">
+
+        <div class="contact-card">
+            <span>☎</span>
+            <h3>Телефон</h3>
+            <p>+7 (903) 609-39-50</p>
+        </div>
+
+        <div class="contact-card">
+            <span>📍</span>
+            <h3>Адрес</h3>
+            <p>Дорожная,38,Павлово</p>
+        </div>
+
+        <div class="contact-card">
+            <span>🕒</span>
+            <h3>Часы работы</h3>
+            <a href="tel:+79001234567" class="phone-link">
+    +7 (900) 123-45-67
+</a>
+        </div>
+
+    </div>
+</div>
+    <h2>О нас</h2>
+    <p>Добро пожаловать в ресторан «Песто»! Мы рады каждому гостю.</p>
+</section>
+</body>
+</html>
